@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :players, only: [ :index ]
+  resources :players, only: [ :index, :show ]
   resources :games, only: [ :index, :show ] do
     member do
       get :generate_teams

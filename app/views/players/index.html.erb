@@ -76,7 +76,9 @@
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">W</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">R</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">P</th>
+            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Punkty</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Wynik</th>
+            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Pkt/Mecz</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Frekwencja</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Ostatnie 5</th>
           </tr>
@@ -85,27 +87,27 @@
           <% @players_stats.each_with_index do |stat, index| %>
             <tr class="hover:bg-neutral-50 transition">
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-bold text-neutral-900 tabular-nums"><%= index + 1 %></td>
-              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 font-semibold text-neutral-900 text-sm md:text-base"><%= stat[:player].name %></td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 font-semibold text-neutral-900 text-sm md:text-base">
+                <%= link_to stat[:player].name, player_path(stat[:player]), class: "hover:underline text-primary-600" %>
+              </td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:games_played] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:wins] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:draws] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:losses] %></td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-bold text-base md:text-lg tabular-nums text-neutral-900"><%= stat[:points] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-bold text-base md:text-lg tabular-nums text-neutral-900">
                 <%= stat[:total_result] > 0 ? '+' : '' %><%= stat[:total_result] %>
               </td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:points_per_game] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:frequency] %>%</td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100">
                 <div class="flex gap-1 justify-center items-center">
-                  <% stat[:last_5_teams].reverse.each do |team| %>
-                    <% 
-                      # Get opponent team to determine actual result
-                      opponent_team = team.game.teams.where.not(id: team.id).first
-                      
-                      box_class = if team.result.nil?
-                        'absence'
-                      elsif opponent_team.nil? || opponent_team.result.nil?
-                        'absence'
-                      elsif team.result == 0 && opponent_team.result == 0
+                  <% last_5_games = Game.where(played: true).order(date: :desc).limit(5) %>
+                  <% last_5_games.each do |game| %>
+                    <% team = game.teams.joins(:team_players).where(team_players: { player_id: stat[:player].id }).first %>
+                    <% opponent_team = team ? game.teams.where.not(id: team.id).first : nil %>
+                    <% if team && opponent_team && !team.result.nil? && !opponent_team.result.nil? %>
+                      <% box_class = if team.result == 0 && opponent_team.result == 0
                         'draw'
                       elsif team.result == 0 && opponent_team.result > 0
                         'loss'
@@ -117,23 +119,20 @@
                         'loss'
                       else
                         'draw'
-                      end
-                      
-                      box_symbol = case box_class
+                      end %>
+                      <% box_symbol = case box_class
                         when 'win' then 'W'
                         when 'loss' then 'L'
                         when 'draw' then 'D'
-                        when 'absence' then '-'
-                      end
-                    %>
-                    <div class="game-box <%= box_class %>" title="<%= team.game.date.strftime('%d.%m') %>: <%= team.result || 'Nieobecny' %>">
-                      <%= box_symbol %>
-                    </div>
-                  <% end %>
-                  <% (5 - stat[:last_5_teams].count).times do %>
-                    <div class="game-box absence" title="Brak meczu">
-                      -
-                    </div>
+                      end %>
+                      <div class="game-box <%= box_class %>" title="<%= game.date.strftime('%d.%m') %>: <%= team.result %>:<%= opponent_team.result %>">
+                        <%= box_symbol %>
+                      </div>
+                    <% else %>
+                      <div class="game-box absence" title="<%= game.date.strftime('%d.%m') %>: Nieobecny">
+                        -
+                      </div>
+                    <% end %>
                   <% end %>
                 </div>
               </td>
