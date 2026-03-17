@@ -72,12 +72,12 @@
           <tr class="bg-neutral-50">
             <th class="px-3 md:px-4 py-3 text-left text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">#</th>
             <th class="px-3 md:px-4 py-3 text-left text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Zawodnik</th>
-            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Mecze</th>
+            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Punkty</th>
+            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Wynik</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">W</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">R</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">P</th>
-            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Punkty</th>
-            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Wynik</th>
+            <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Mecze</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Pkt/Mecz</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Frekwencja</th>
             <th class="px-3 md:px-4 py-3 text-center text-xs font-semibold text-neutral-600 uppercase tracking-wider border-b border-neutral-200">Ostatnie 5</th>
@@ -90,14 +90,14 @@
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 font-semibold text-neutral-900 text-sm md:text-base">
                 <%= link_to stat[:player].name, player_path(stat[:player]), class: "hover:underline text-primary-600" %>
               </td>
-              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:games_played] %></td>
-              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:wins] %></td>
-              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:draws] %></td>
-              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:losses] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-bold text-base md:text-lg tabular-nums text-neutral-900"><%= stat[:points] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-bold text-base md:text-lg tabular-nums text-neutral-900">
                 <%= stat[:total_result] > 0 ? '+' : '' %><%= stat[:total_result] %>
               </td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:wins] %></td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:draws] %></td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:losses] %></td>
+              <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:games_played] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:points_per_game] %></td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100 text-center font-semibold tabular-nums text-neutral-900"><%= stat[:frequency] %>%</td>
               <td class="px-3 md:px-4 py-3 md:py-4 border-b border-neutral-100">

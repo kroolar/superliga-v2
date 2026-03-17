@@ -25,23 +25,28 @@ class PlayersController < ApplicationController
         if team_score == 0 && opponent_score == 0
           draws += 1
           points += 1
+          total_result += 0
         elsif team_score == 0 && opponent_score > 0
           losses += 1
           points += 0
+          total_result -= opponent_score
         elsif team_score > 0 && opponent_score == 0
           wins += 1
           points += 3
+          total_result += team_score
         elsif team_score > opponent_score
           wins += 1
           points += 3
+          total_result += (team_score - opponent_score)
         elsif team_score < opponent_score
           losses += 1
           points += 0
+          total_result -= (opponent_score - team_score)
         else
           draws += 1
           points += 1
+          total_result += 0
         end
-        total_result += team_score
       end
 
       frequency = @total_played_games > 0 ? ((games_played.to_f / @total_played_games) * 100).round(1) : 0
