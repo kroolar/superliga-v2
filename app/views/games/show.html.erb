@@ -4,6 +4,7 @@
   <title>Game Details - Superliga 2026</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
 </head>
 <body class="bg-neutral-50 min-h-screen p-4 md:p-5">
   <div class="max-w-6xl mx-auto">
@@ -110,13 +111,21 @@
             <% if team.players.any? %>
               <ul class="space-y-2">
                 <% team.team_players.includes(:player).order(goalkeeper: :desc).each do |team_player| %>
-                  <li class="px-3 md:px-4 py-3 bg-neutral-50 border border-neutral-100 rounded-md hover:bg-white hover:border-neutral-200 transition">
-                    <div class="flex items-center justify-between">
+                  <li class="px-3 md:px-4 py-1 bg-neutral-50 border border-neutral-100 rounded-md hover:bg-white hover:border-neutral-200 transition">
+                    <div class="flex items-center justify-between gap-2"> 
                       <span class="text-sm md:text-base font-medium text-neutral-900"><%= team_player.player.name %></span>
                       <% if team_player.goalkeeper %>
                         <span class="inline-flex items-center px-2 py-1 bg-neutral-900 text-white rounded text-xs font-semibold">
                           GK
                         </span>
+                      <% end %>
+                      <% if !@game.played && @game.teams.size == 2 %>
+                        <% other_team = @game.teams.where.not(id: team.id).first %>
+                        <% if other_team %>
+                          <%= button_to swap_player_game_path(@game, player_id: team_player.player.id, from_team_id: team.id, to_team_id: other_team.id), method: :post, class: 'mx-2', form_class: 'inline flex items-center', title: 'Zamień drużynę' do %>
+                            <span class="material-icons bg-stone-200 text-stone-700 rounded mt-2" style="font-size: 28px;">swap_horiz</span>
+                          <% end %>
+                        <% end %>
                       <% end %>
                     </div>
                   </li>

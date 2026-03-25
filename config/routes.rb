@@ -19,6 +19,7 @@ Rails.application.routes.draw do
       post :create_teams
       post :regenerate_teams
       patch :update_result
+      post 'swap_player', to: 'team_players#swap'
     end
   end
 
